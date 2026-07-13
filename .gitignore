@@ -1,0 +1,8 @@
+target/
+.settings/
+.project/
+.classpath
+*.db
+*.sqlite
+.idea/
+*.iml
