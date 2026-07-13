@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox spacing="15.0" styleClass="content-pane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ug.kardex.controllers.UpdateDeleteProductController">
+   <padding><Insets top="15" right="15" bottom="15" left="15" /></padding>
+   <children>
+      <Label styleClass="sub-header-label" text="Actualizar o Eliminar Producto" />
+      
+      <HBox alignment="CENTER_LEFT" spacing="10.0">
+         <children>
+            <Label text="Buscar por Código o Nombre:" />
+            <TextField fx:id="searchField" onAction="#handleSearch" promptText="Ingrese código o nombre y presione Enter" HBox.hgrow="ALWAYS" />
+            <Button onAction="#handleSearch" text="Buscar" />
+         </children>
+      </HBox>
+      <Separator />
+      
+      <Label fx:id="resultLabel" text="Ningún producto seleccionado." />
+      
+      <GridPane fx:id="detailsGrid" hgap="10.0" vgap="10.0" visible="false">
+         <columnConstraints>
+            <ColumnConstraints hgrow="NEVER" minWidth="10.0" />
+            <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" />
+         </columnConstraints>
+         
+         <Label text="Código de Producto (*):" GridPane.rowIndex="0" />
+         <TextField fx:id="codigoField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+         
+         <Label text="Nombre (*):" GridPane.rowIndex="1" />
+         <TextField fx:id="nombreField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+         
+         <Label text="Marca:" GridPane.rowIndex="2" />
+         <TextField fx:id="marcaField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+         <Label text="Categoría:" GridPane.rowIndex="3" />
+         <ComboBox fx:id="categoriaField" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+         <Label text="Unidades por Paquete (*):" GridPane.rowIndex="4" />
+         <TextField fx:id="unidadesField" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+         
+         <Label text="Costo Unitario (*):" GridPane.rowIndex="5" />
+         <TextField fx:id="costoUnitarioField" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+      </GridPane>
+      
+      <HBox fx:id="actionsBox" alignment="CENTER_LEFT" spacing="10.0" visible="false">
+         <children>
+            <Button onAction="#handleUpdate" styleClass="button-success" text="Actualizar Información" />
+            <Button onAction="#handleDelete" styleClass="button-danger" text="Eliminar Producto" />
+         </children>
+      </HBox>
+   </children>
+</VBox>

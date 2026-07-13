@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?> <!-- Asegúrate de que este import esté presente -->
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane styleClass="app-container" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ug.kardex.controllers.MainController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <children>
+        <VBox spacing="15.0" styleClass="content-pane">
+            <children>
+                <Label styleClass="header-label" text="Resumen de Inventario" />
+            
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label text="Filtrar:" />
+                        <TextField fx:id="filterField" promptText="Escriba para filtrar por cualquier campo..." HBox.hgrow="ALWAYS" />
+                    </children>
+                </HBox>
+            
+                <TableView fx:id="productTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="codigoCol" prefWidth="120.0" text="Código" />
+                        <TableColumn fx:id="nombreCol" prefWidth="300.0" text="Nombre" />
+                        <TableColumn fx:id="categoriaCol" prefWidth="150.0" text="Categoría" />
+                        <TableColumn fx:id="marcaCol" prefWidth="200.0" text="Marca" />
+                        <TableColumn fx:id="costoCol" prefWidth="120.0" text="Costo Unitario" />
+                        <TableColumn fx:id="stockCol" prefWidth="120.0" text="Stock Total" />
+                    </columns>
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+                    <placeholder>
+                        <Label styleClass="info-label-neutral" text="No hay productos para mostrar." />
+                    </placeholder>
+                </TableView>
+            </children>
+        </VBox>
+    </children>
+</StackPane>

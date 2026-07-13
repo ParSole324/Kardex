@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="20" styleClass="app-container" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ug.kardex.controllers.MovimientosHistorialController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20" />
+    </padding>
+    <children>
+        <BorderPane styleClass="content-pane" VBox.vgrow="ALWAYS">
+            <top>
+                <VBox spacing="15">
+                    <children>
+                        <Label styleClass="header-label" text="Historial General de Movimientos" />
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <children>
+                                <Label text="Fecha de Inicio:" />
+                                <DatePicker fx:id="fechaInicioPicker" />
+                                <Label text="Fecha de Fin:">
+                                    <HBox.margin><Insets left="15" /></HBox.margin>
+                                </Label>
+                                <DatePicker fx:id="fechaFinPicker" />
+                                <Button fx:id="buscarButton" onAction="#handleBuscarMovimientos" text="Buscar Movimientos">
+                                    <HBox.margin><Insets left="15" /></HBox.margin>
+                                </Button>
+                            </children>
+                        </HBox>
+                        <TextField fx:id="filterField" promptText="Filtrar por producto, bodega, tipo o detalle..." />
+                    </children>
+                </VBox>
+            </top>
+            <center>
+                <TableView fx:id="movimientosTable" BorderPane.alignment="CENTER">
+                    <BorderPane.margin><Insets top="15" /></BorderPane.margin>
+                    <columns>
+                        <TableColumn fx:id="fechaCol" prefWidth="120.0" text="Fecha" />
+                        <TableColumn fx:id="productoCol" prefWidth="250.0" text="Producto" />
+                        <TableColumn fx:id="bodegaCol" prefWidth="150.0" text="Bodega" />
+                        <TableColumn fx:id="tipoCol" prefWidth="100.0" text="Tipo" />
+                        <TableColumn fx:id="cantidadCol" prefWidth="100.0" text="Cantidad" />
+                        <TableColumn fx:id="detalleCol" prefWidth="260.0" text="Detalle" />
+                    </columns>
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+                    <placeholder>
+                        <Label styleClass="info-label-neutral" text="No se encontraron movimientos." />
+                    </placeholder>
+                </TableView>
+            </center>
+        </BorderPane>
+    </children>
+</VBox>
